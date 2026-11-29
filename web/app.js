@@ -172,7 +172,7 @@
     // Keep TeX unchanged until KaTeX receives it. Avoid a second delimiter parser.
     text = text.replace(/\\\[[\s\S]*?\\\]|\\\([^\n]*?\\\)|\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\n])+\$/g, (source) => {
       const index = math.length;
-      const display = source.startsWith("$") || source.startsWith("\\[");
+      const display = (source.charAt(0) === "$" && source.charAt(1) === "$") || source.startsWith("\\[");
       const delimiterLength = display || source.startsWith("\\(") ? 2 : 1;
       math.push({ expression: source.slice(delimiterLength, -delimiterLength).trim(), display });
       return "@@UNIVMATH" + index + "@@";
