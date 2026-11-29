@@ -31,6 +31,9 @@ jobs:
       - name: Check website JavaScript syntax
         run: node --check web/app.js
 
+      - name: Validate physics MathJax and diagram references
+        run: python3 web/check_physics_math.py
+
       - name: Build static site
         env:
           UNIVERSITY_REQUIRE_GIT_DATES: '1'
