@@ -176,6 +176,14 @@
       math.push({ expression: source.slice(display ? 2 : 1, display ? -2 : -1).trim(), display });
       return "@@UNIVMATH" + index + "@@";
     });
+    // Legacy linked Markdown diagrams must use the same content/asset path as Obsidian embeds.
+    // Without this, [![diagram](assets/file.svg)](assets/file.svg) points outside /content/.
+    const renderLocalImage = (alt, file) =>
+      embedHtml(file + "|720", currentPath).replace(/ alt="[^"]*"/, ' alt="' + escapeAttr(alt) + '"');
+    text = text.replace(/\[!\[([^\]\n]*)\]\((assets\/[^)\n]+)\)\]\(\2\)/g,
+      (_, alt, file) => renderLocalImage(alt, file));
+    text = text.replace(/!\[([^\]\n]*)\]\((assets\/[^)\n]+)\)/g,
+      (_, alt, file) => renderLocalImage(alt, file));
     text = text.replace(/!\[\[([^\]]+)\]\]/g, (_, spec) => embedHtml(spec, currentPath));
     text = text.replace(/\[\[([^\]]+)\]\]/g, (_, spec) => {
       const split = spec.split("|");
