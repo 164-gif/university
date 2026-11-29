@@ -84,9 +84,9 @@ def main() -> int:
     for path in files:
         for problem in check(path):
             problems.append(f"{path.relative_to(ROOT)}: {problem}")
-    if len(files) != 56 + 8:
+    if len(files) != 56 + 11:
         problems.append(
-            f"Expected 56 physics notes/summaries and 8 exam preparation files, "
+            f"Expected 56 physics notes/summaries and 11 exam preparation files, "
             f"found {len(files)} (exam: {len(exam_docs)})"
         )
     if problems:
