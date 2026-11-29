@@ -170,10 +170,11 @@
     let text = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
     const math = [];
     // Keep TeX unchanged until KaTeX receives it. Avoid a second delimiter parser.
-    text = text.replace(/\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\n])+\$/g, (source) => {
+    text = text.replace(/\\\[[\s\S]*?\\\]|\\\([^\n]*?\\\)|\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\n])+\$/g, (source) => {
       const index = math.length;
-      const display = source.startsWith("$$");
-      math.push({ expression: source.slice(display ? 2 : 1, display ? -2 : -1).trim(), display });
+      const display = source.startsWith("$") || source.startsWith("\\[");
+      const delimiterLength = display || source.startsWith("\\(") ? 2 : 1;
+      math.push({ expression: source.slice(delimiterLength, -delimiterLength).trim(), display });
       return "@@UNIVMATH" + index + "@@";
     });
     // Legacy linked Markdown diagrams must use the same content/asset path as Obsidian embeds.
