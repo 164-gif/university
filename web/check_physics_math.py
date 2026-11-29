@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check all physics lectures and summaries for broken MathJax and diagram links.
+"""Check physics lecture notes, summaries and 2026 exam preparation for broken MathJax.
 
 Run: python3 web/check_physics_math.py
 This is structural validation, not a proof of scientific correctness.
@@ -78,16 +78,22 @@ def main() -> int:
                 if p.stem[:2] != "00"
             )
         )
+    exam_docs = sorted((PHYSICS / "exam").glob("Экзамен 2026 - *.md"))
+    files.extend(exam_docs)
     problems: list[str] = []
     for path in files:
         for problem in check(path):
             problems.append(f"{path.relative_to(ROOT)}: {problem}")
-    if len(files) != 56:
-        problems.append(f"Expected 56 physics notes/summaries, found {len(files)}")
+    if len(files) != 56 + 8:
+        problems.append(
+            f"Expected 56 physics notes/summaries and 8 exam preparation files, "
+            f"found {len(files)} (exam: {len(exam_docs)})"
+        )
     if problems:
         print("\n".join("ERROR: " + p for p in problems), file=sys.stderr)
         return 1
-    print(f"Physics MathJax and diagram validation: {len(files)} files OK")
+    print(f"Physics MathJax and diagram validation: {len(files)} files OK "
+          f"(including {len(exam_docs)} exam documents)")
     return 0
 
 
