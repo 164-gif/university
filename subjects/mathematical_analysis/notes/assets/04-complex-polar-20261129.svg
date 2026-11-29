@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+<title id="title">Комплексная плоскость: модуль и аргумент комплексного числа</title>
+<desc id="desc">Горизонтальная ось Re z, вертикальная ось Im z; радиус-вектор от O к z=a+ib образует угол φ с положительным направлением действительной оси, проекции равны a и b.</desc>
+<rect width="900" height="600" fill="#ffffff"/>
+<style>.axis{stroke:#475569;stroke-width:3}.guide{stroke:#94a3b8;stroke-width:3;stroke-dasharray:10 9}.ray{stroke:#2563eb;stroke-width:6}.arc{stroke:#dc2626;stroke-width:4;fill:none}.point{fill:#111827}.lab{font:29px Georgia,serif;fill:#111827}.small{font:25px Georgia,serif;fill:#334155}.head{font:34px Arial,sans-serif;font-weight:bold;fill:#111827}</style>
+<text x="45" y="52" class="head">Комплексное число z = a + ib</text>
+<line class="axis" x1="85" y1="435" x2="828" y2="435"/>
+<path d="M828 435l-18 -9v18z" fill="#475569"/>
+<line class="axis" x1="300" y1="545" x2="300" y2="92"/>
+<path d="M300 92l-9 18h18z" fill="#475569"/>
+<text class="lab" x="735" y="470">Re z</text><text class="lab" x="314" y="105">Im z</text>
+<line class="guide" x1="670" y1="215" x2="670" y2="435"/>
+<line class="guide" x1="300" y1="215" x2="670" y2="215"/>
+<line class="ray" x1="300" y1="435" x2="670" y2="215"/>
+<path d="M381 435A81 81 0 0 0 369.65 393.45" class="arc"/>
+<circle class="point" cx="300" cy="435" r="7"/><circle class="point" cx="670" cy="215" r="8"/>
+<text class="lab" x="260" y="473">O</text>
+<text class="lab" x="687" y="200">z = a + ib</text>
+<text class="lab" x="659" y="470">a</text><text class="lab" x="276" y="225">b</text>
+<text class="lab" x="417" y="300" fill="#2563eb">r = |z|</text>
+<text class="lab" x="383" y="413" fill="#dc2626">φ</text>
+<text class="small" x="50" y="555">r = √(a² + b²),   a = r cos φ,   b = r sin φ</text>
+</svg>
