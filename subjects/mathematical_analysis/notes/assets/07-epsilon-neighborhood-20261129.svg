@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="480" viewBox="0 0 940 480" role="img" aria-labelledby="title desc">
+<title id="title">Геометрический смысл сходимости последовательности</title>
+<desc id="desc">Числовая прямая с отметками a−ε, a, a+ε и членами a_n, расположенными внутри ε-окрестности предела a начиная с некоторого номера N.</desc>
+<rect width="940" height="480" fill="#fff"/>
+<style>.title{font:34px Arial,sans-serif;font-weight:bold;fill:#111827}.txt{font:29px Georgia,serif;fill:#111827}.sm{font:23px Arial,sans-serif;fill:#475569}.axis{stroke:#334155;stroke-width:3}.mark{stroke:#334155;stroke-width:3}.box{fill:#dbeafe;opacity:.85}.dot{fill:#2563eb;stroke:#1d4ed8;stroke-width:2}</style>
+<text x="45" y="54" class="title">Геометрический смысл предела</text>
+<text x="45" y="97" class="sm">При n &gt; N все aₙ лежат между a−ε и a+ε</text>
+<rect class="box" x="300" y="176" width="370" height="142" rx="8"/>
+<line class="axis" x1="60" y1="245" x2="870" y2="245"/><path d="M870 245l-17 -9v18z" fill="#334155"/>
+<line class="mark" x1="300" y1="230" x2="300" y2="260"/>
+<line class="mark" x1="485" y1="220" x2="485" y2="270"/>
+<line class="mark" x1="670" y1="230" x2="670" y2="260"/>
+<text class="txt" x="244" y="302">a−ε</text><text class="txt" x="478" y="305">a</text><text class="txt" x="647" y="302">a+ε</text>
+<circle class="dot" cx="354" cy="245" r="7"/><circle class="dot" cx="421" cy="245" r="7"/><circle class="dot" cx="520" cy="245" r="7"/><circle class="dot" cx="581" cy="245" r="7"/><circle class="dot" cx="616" cy="245" r="7"/>
+<text class="sm" x="340" y="219">aₙ</text>
+<text class="txt" x="245" y="390">|aₙ − a| &lt; ε</text>
+<text class="sm" x="244" y="429">Интервал (a−ε; a+ε) — ε-окрестность числа a</text>
+</svg>
