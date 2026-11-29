@@ -49,9 +49,10 @@ def main() -> int:
 
     references = 0
     for path in markdown_files:
-        source = path.read_text(encoding='utf-8')
-        # Example syntax in instructions is not a real embedded diagram.
-        source = re.sub(r'(?ms)^```[^\n]*\n.*?^```[ \t]*
+        # Instruction files contain examples of embed syntax, not real assets.
+        if path.name.endswith('RULES.md'):
+            continue
+        for raw in referenced_svg_paths(path.read_text(encoding='utf-8')):
             raw = raw.partition('|')[0].strip().strip('<>')
             raw = unquote(raw.split('#')[0].split('?')[0])
             if not raw or raw.startswith(('https://', 'http://', 'data:')):
